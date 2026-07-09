@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morphio — Become anyone.</title>
+<meta name="description" content="Morphio turns two faces — or a whole chain of them — into one seamless, cinematic transformation. On-device, in seconds.">
+<meta property="og:title" content="Morphio — Become anyone.">
+<meta property="og:description" content="Cinematic face morphs from your photos. On-device, in seconds.">
+<meta property="og:image" content="https://truizlop.github.io/morphio-landing/assets/mark.png">
+<link rel="icon" type="image/png" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas: #0a0a10;
+  --surface: #14141c;
+  --surface-high: #1c1c26;
+  --stroke: rgba(255,255,255,.08);
+  --text: #f4f4f8;
+  --text-2: #9c9cab;
+  --text-3: #5c5c6c;
+  --accent: #8b7cf6;
+  --glint: #67e8f9;
+  --display: "Bricolage Grotesque", sans-serif;
+  --body: "Instrument Sans", sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ambient background: slow chrome aurora + grain */
+.atmosphere {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(55% 40% at 78% 12%, rgba(139,124,246,.10), transparent 68%),
+    radial-gradient(45% 38% at 12% 78%, rgba(103,232,249,.05), transparent 70%),
+    radial-gradient(70% 60% at 50% 45%, rgba(255,255,255,.025), transparent 75%);
+  animation: drift 26s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(1.02); }
+  to   { transform: translate3d(1.5%, 1.5%, 0) scale(1.05); }
+}
+.grain { position: fixed; inset: -50%; z-index: -1; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  animation: grain 9s steps(6) infinite;
+}
+@keyframes grain { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-4%,3%)} 40%{transform:translate(3%,-2%)} 60%{transform:translate(-2%,-4%)} 80%{transform:translate(4%,2%)} }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+/* nav */
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 26px 0;
+}
+.wordmark {
+  font-family: var(--display);
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 96;
+  font-weight: 800; font-size: 26px; letter-spacing: -.02em;
+  color: var(--text); text-decoration: none;
+}
+nav .get {
+  font-family: var(--body); font-weight: 600; font-size: 14px;
+  color: var(--canvas); background: var(--text);
+  padding: 10px 20px; border-radius: 999px; text-decoration: none;
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1), background .25s;
+}
+nav .get:hover { transform: scale(1.05); background: #fff; }
+
+/* hero */
+.hero {
+  position: relative;
+  display: grid; grid-template-columns: 1.05fr .95fr; align-items: center;
+  gap: 40px; padding: 60px 0 90px; min-height: 78vh;
+}
+.hero h1 {
+  font-family: var(--display);
+  font-variation-settings: "opsz" 96;
+  font-weight: 800;
+  font-size: clamp(56px, 8.5vw, 108px);
+  line-height: .96; letter-spacing: -.025em;
+  margin-bottom: 26px;
+}
+.hero h1 .flow {
+  background: linear-gradient(105deg, #f4f4f8 30%, #8b8b9e 45%, #f4f4f8 58%, #c8c8da 72%, #f4f4f8 88%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sheen 7s ease-in-out infinite;
+}
+@keyframes sheen { 0%,100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+.hero p.lede { color: var(--text-2); font-size: 19px; max-width: 42ch; margin-bottom: 38px; }
+.hero .cta-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 600; font-size: 16px; color: #fff; text-decoration: none;
+  background: linear-gradient(180deg, #9d8dff, #7c6ce8);
+  border: 1px solid rgba(255,255,255,.25);
+  padding: 16px 30px; border-radius: 999px;
+  box-shadow: 0 8px 40px rgba(139,124,246,.28);
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+}
+.cta:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 52px rgba(139,124,246,.40); }
+.cta small { display:block; font-weight: 500; opacity:.75; font-size: 11px; line-height: 1; }
+.hero .note { color: var(--text-3); font-size: 13px; }
+
+.hero-art { position: relative; display: flex; justify-content: center; }
+.hero-art img {
+  width: min(86%, 460px); filter: drop-shadow(0 30px 80px rgba(103,232,249,.10));
+  animation: float 9s ease-in-out infinite;
+}
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-16px) rotate(1deg); } }
+
+/* reveal on load / scroll */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* sections */
+section { padding: 90px 0; }
+.kicker {
+  font-family: var(--body); font-weight: 600; font-size: 13px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+}
+h2 {
+  font-family: var(--display);
+  font-variation-settings: "opsz" 76;
+  font-weight: 750; font-size: clamp(34px, 4.6vw, 54px);
+  letter-spacing: -.02em; line-height: 1.04; margin-bottom: 16px;
+}
+.sub { color: var(--text-2); max-width: 56ch; }
+
+/* phone demos */
+.demos {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px;
+  margin-top: 64px; align-items: start;
+}
+.demo:nth-child(2) { transform: translateY(34px); }
+.phone {
+  border-radius: 44px; padding: 10px; background: #17171f;
+  border: 1px solid var(--stroke);
+  box-shadow: 0 24px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+  transition: transform .5s cubic-bezier(.22,1,.36,1);
+}
+.demo:hover .phone { transform: translateY(-8px) rotate(-.5deg); }
+.phone video { display: block; width: 100%; border-radius: 35px; background: #000; }
+.demo h3 {
+  font-family: var(--display); font-variation-settings: "opsz" 40;
+  font-weight: 700; font-size: 21px; margin: 24px 4px 6px;
+}
+.demo p { color: var(--text-2); font-size: 15px; margin: 0 4px; }
+
+/* feature grid */
+.features {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 56px;
+}
+.feature {
+  background: rgba(20,20,28,.75); border: 1px solid var(--stroke);
+  border-radius: 22px; padding: 26px 24px;
+  transition: border-color .3s, transform .3s;
+}
+.feature:hover { border-color: rgba(139,124,246,.45); transform: translateY(-3px); }
+.feature .ico { font-size: 22px; margin-bottom: 14px; display:block; }
+.feature h3 { font-family: var(--display); font-variation-settings: "opsz" 30; font-weight: 700; font-size: 17px; margin-bottom: 6px; }
+.feature p { color: var(--text-2); font-size: 14px; line-height: 1.55; }
+
+/* privacy band */
+.privacy {
+  text-align: center; padding: 110px 0;
+}
+.privacy h2 { margin-bottom: 12px; }
+.privacy .sub { margin: 0 auto; }
+
+/* final cta */
+.final {
+  text-align: center; padding: 60px 0 130px;
+}
+.final img.mark { width: 130px; border-radius: 30px; margin-bottom: 30px;
+  box-shadow: 0 20px 70px rgba(0,0,0,.6); }
+.final h2 { font-size: clamp(44px, 6vw, 76px); }
+
+footer {
+  border-top: 1px solid var(--stroke); padding: 34px 0 60px;
+  display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  color: var(--text-3); font-size: 13px;
+}
+footer a { color: var(--text-3); text-decoration: none; }
+footer a:hover { color: var(--text-2); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding-top: 30px; min-height: 0; text-align: center; }
+  .hero p.lede { margin-left: auto; margin-right: auto; }
+  .hero .cta-row { justify-content: center; }
+  .hero-art { order: -1; }
+  .hero-art img { width: min(64%, 320px); }
+  .demos { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .demo:nth-child(2) { transform: none; }
+  .features { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="atmosphere"></div>
+<div class="grain"></div>
+
+<div class="wrap">
+  <nav>
+    <a class="wordmark" href="#">morphio</a>
+    <a class="get" href="#get">Get the app</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1 class="reveal"><span class="flow">Become<br>anyone.</span></h1>
+      <p class="lede reveal" style="transition-delay:.12s">
+        Morphio turns two faces — or a whole chain of them — into one
+        seamless, cinematic transformation. Built on a 478-point face map
+        and rendered live on your device.
+      </p>
+      <div class="cta-row reveal" style="transition-delay:.24s">
+        <a class="cta" href="#get" id="get">
+          <span></span>
+          <span>Download on the<br><strong style="font-size:18px">App Store</strong></span>
+        </a>
+        <span class="note">iPhone · iPad · Apple silicon Macs</span>
+      </div>
+    </div>
+    <div class="hero-art reveal" style="transition-delay:.2s">
+      <img src="assets/hero-face.png" alt="A face emerging from liquid chrome — the Morphio brand artwork">
+    </div>
+  </header>
+
+  <section id="demos">
+    <div class="kicker reveal">See it move</div>
+    <h2 class="reveal">Real morphs.<br>Straight from the app.</h2>
+    <p class="sub reveal">No mockups — these clips were recorded from Morphio running in real time.</p>
+
+    <div class="demos">
+      <div class="demo reveal">
+        <div class="phone"><video src="assets/create.mp4" autoplay muted loop playsinline></video></div>
+        <h3>Build a sequence</h3>
+        <p>Pick faces in any order — friends, family, decades of photos. Morphio maps and aligns every face automatically.</p>
+      </div>
+      <div class="demo reveal" style="transition-delay:.15s">
+        <div class="phone"><video src="assets/scrub.mp4" autoplay muted loop playsinline></video></div>
+        <h3>Direct every frame</h3>
+        <p>Scrub the timeline and feel one face flow into the next, live at 60fps. You decide the moment worth sharing.</p>
+      </div>
+      <div class="demo reveal" style="transition-delay:.3s">
+        <div class="phone"><video src="assets/covers.mp4" autoplay muted loop playsinline></video></div>
+        <h3>A gallery that breathes</h3>
+        <p>Every morph is saved as a project. Your gallery plays them back softly — never all at once, never on a loop.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker reveal">Under the chrome</div>
+    <h2 class="reveal">Engineered to feel like magic.</h2>
+
+    <div class="features">
+      <div class="feature reveal"><span class="ico">🫥</span><h3>478-point face mapping</h3><p>Dense landmark detection covers everything from jawline to hairline — so features glide instead of ghosting.</p></div>
+      <div class="feature reveal" style="transition-delay:.06s"><span class="ico">⚡️</span><h3>Live Metal rendering</h3><p>The morph is computed on the GPU and plays instantly. No upload, no queue, no waiting screen.</p></div>
+      <div class="feature reveal" style="transition-delay:.12s"><span class="ico">🎞</span><h3>Chain up to 8 faces</h3><p>One continuous transformation through as many faces as your story needs — in the spirit of the classic music-video morphs.</p></div>
+      <div class="feature reveal" style="transition-delay:.18s"><span class="ico">📤</span><h3>HD video &amp; GIF export</h3><p>Share anywhere as crisp MP4 or GIF, finished with a cinematic end card.</p></div>
+      <div class="feature reveal" style="transition-delay:.24s"><span class="ico">🎚</span><h3>Film-grade timing</h3><p>Shape leads, dissolve follows — the same timing discipline used in film morphs, tuned per segment.</p></div>
+      <div class="feature reveal" style="transition-delay:.3s"><span class="ico">🔒</span><h3>Private by design</h3><p>Faces are analyzed and rendered entirely on-device. Your photos never leave your phone.</p></div>
+    </div>
+  </section>
+
+  <section class="privacy">
+    <h2 class="reveal">Your faces stay yours.</h2>
+    <p class="sub reveal">Everything — detection, alignment, rendering, export — happens on your device. Morphio works in airplane mode.</p>
+  </section>
+
+  <section class="final">
+    <img class="mark reveal" src="assets/mark.png" alt="Morphio app icon — two chrome droplets merging">
+    <h2 class="reveal">Ready to become<br>someone else?</h2>
+    <p class="sub reveal" style="margin:14px auto 36px">Morphio is coming to the App Store.</p>
+    <a class="cta reveal" href="#">Download on the App Store</a>
+  </section>
+
+  <footer>
+    <span>© 2026 Morphio</span>
+    <span>
+      <a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a> &nbsp;·&nbsp;
+      <a href="https://github.com/ateliertriay/bricolage">Type: Bricolage Grotesque (OFL)</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+  }
+}, { threshold: 0.15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
