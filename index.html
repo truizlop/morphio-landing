@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morphio — Become anyone.</title>
-<meta name="description" content="Morphio turns two faces — or a whole chain of them — into one seamless, cinematic transformation. On-device, in seconds.">
-<meta property="og:title" content="Morphio — Become anyone.">
+<title>Morphio: Become anyone.</title>
+<meta name="description" content="Morphio turns two faces, or a whole chain of them, into one seamless, cinematic transformation. On-device, in seconds.">
+<meta property="og:title" content="Morphio: Become anyone.">
 <meta property="og:description" content="Cinematic face morphs from your photos. On-device, in seconds.">
 <meta property="og:image" content="https://truizlop.github.io/morphio-landing/assets/mark.png">
 <link rel="icon" type="image/png" href="assets/mark.png">
@@ -112,6 +112,9 @@ nav .get:hover { transform: scale(1.05); background: #fff; }
 }
 .cta:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 52px rgba(139,124,246,.40); }
 .cta small { display:block; font-weight: 500; opacity:.75; font-size: 11px; line-height: 1; }
+.store-badge { display: inline-block; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+.store-badge img { height: 56px; display: block; }
+.store-badge:hover { transform: scale(1.04); }
 .hero .note { color: var(--text-3); font-size: 13px; }
 
 .hero-art { position: relative; display: flex; justify-content: center; }
@@ -222,33 +225,32 @@ footer a:hover { color: var(--text-2); }
     <div>
       <h1 class="reveal"><span class="flow">Become<br>anyone.</span></h1>
       <p class="lede reveal" style="transition-delay:.12s">
-        Morphio turns two faces — or a whole chain of them — into one
+        Morphio turns two faces, or a whole chain of them, into one
         seamless, cinematic transformation. Built on a 478-point face map
         and rendered live on your device.
       </p>
       <div class="cta-row reveal" style="transition-delay:.24s">
-        <a class="cta" href="#get" id="get">
-          <span></span>
-          <span>Download on the<br><strong style="font-size:18px">App Store</strong></span>
+        <a class="store-badge" href="#get" id="get" aria-label="Download on the App Store">
+          <img src="assets/app-store-badge.svg" alt="Download on the App Store">
         </a>
         <span class="note">iPhone · iPad · Apple silicon Macs</span>
       </div>
     </div>
     <div class="hero-art reveal" style="transition-delay:.2s">
-      <img src="assets/hero-face.png" alt="A face emerging from liquid chrome — the Morphio brand artwork">
+      <img src="assets/hero-face.png" alt="A face emerging from liquid chrome, the Morphio brand artwork">
     </div>
   </header>
 
   <section id="demos">
     <div class="kicker reveal">See it move</div>
     <h2 class="reveal">Real morphs.<br>Straight from the app.</h2>
-    <p class="sub reveal">No mockups — these clips were recorded from Morphio running in real time.</p>
+    <p class="sub reveal">No mockups. These clips were recorded from Morphio running in real time.</p>
 
     <div class="demos">
       <div class="demo reveal">
         <div class="phone"><video src="assets/create.mp4" autoplay muted loop playsinline></video></div>
         <h3>Build a sequence</h3>
-        <p>Pick faces in any order — friends, family, decades of photos. Morphio maps and aligns every face automatically.</p>
+        <p>Pick faces in any order: friends, family, decades of photos. Morphio maps and aligns every face automatically.</p>
       </div>
       <div class="demo reveal" style="transition-delay:.15s">
         <div class="phone"><video src="assets/scrub.mp4" autoplay muted loop playsinline></video></div>
@@ -258,7 +260,7 @@ footer a:hover { color: var(--text-2); }
       <div class="demo reveal" style="transition-delay:.3s">
         <div class="phone"><video src="assets/covers.mp4" autoplay muted loop playsinline></video></div>
         <h3>A gallery that breathes</h3>
-        <p>Every morph is saved as a project. Your gallery plays them back softly — never all at once, never on a loop.</p>
+        <p>Every morph is saved as a project. Your gallery plays them back softly, never all at once and never on a loop.</p>
       </div>
     </div>
   </section>
@@ -268,32 +270,33 @@ footer a:hover { color: var(--text-2); }
     <h2 class="reveal">Engineered to feel like magic.</h2>
 
     <div class="features">
-      <div class="feature reveal"><span class="ico">🫥</span><h3>478-point face mapping</h3><p>Dense landmark detection covers everything from jawline to hairline — so features glide instead of ghosting.</p></div>
+      <div class="feature reveal"><span class="ico">🫥</span><h3>478-point face mapping</h3><p>Dense landmark detection covers everything from jawline to hairline, so features glide instead of ghosting.</p></div>
       <div class="feature reveal" style="transition-delay:.06s"><span class="ico">⚡️</span><h3>Live Metal rendering</h3><p>The morph is computed on the GPU and plays instantly. No upload, no queue, no waiting screen.</p></div>
-      <div class="feature reveal" style="transition-delay:.12s"><span class="ico">🎞</span><h3>Chain up to 8 faces</h3><p>One continuous transformation through as many faces as your story needs — in the spirit of the classic music-video morphs.</p></div>
+      <div class="feature reveal" style="transition-delay:.12s"><span class="ico">🎞</span><h3>Chain up to 8 faces</h3><p>One continuous transformation through as many faces as your story needs, in the spirit of the classic music-video morphs.</p></div>
       <div class="feature reveal" style="transition-delay:.18s"><span class="ico">📤</span><h3>HD video &amp; GIF export</h3><p>Share anywhere as crisp MP4 or GIF, finished with a cinematic end card.</p></div>
-      <div class="feature reveal" style="transition-delay:.24s"><span class="ico">🎚</span><h3>Film-grade timing</h3><p>Shape leads, dissolve follows — the same timing discipline used in film morphs, tuned per segment.</p></div>
+      <div class="feature reveal" style="transition-delay:.24s"><span class="ico">🎚</span><h3>Film-grade timing</h3><p>Shape leads and dissolve follows: the same timing discipline used in film morphs, tuned per segment.</p></div>
       <div class="feature reveal" style="transition-delay:.3s"><span class="ico">🔒</span><h3>Private by design</h3><p>Faces are analyzed and rendered entirely on-device. Your photos never leave your phone.</p></div>
     </div>
   </section>
 
   <section class="privacy">
     <h2 class="reveal">Your faces stay yours.</h2>
-    <p class="sub reveal">Everything — detection, alignment, rendering, export — happens on your device. Morphio works in airplane mode.</p>
+    <p class="sub reveal">Detection, alignment, rendering, export: everything happens on your device. Morphio works in airplane mode.</p>
   </section>
 
   <section class="final">
-    <img class="mark reveal" src="assets/mark.png" alt="Morphio app icon — two chrome droplets merging">
+    <img class="mark reveal" src="assets/mark.png" alt="Morphio app icon">
     <h2 class="reveal">Ready to become<br>someone else?</h2>
     <p class="sub reveal" style="margin:14px auto 36px">Morphio is coming to the App Store.</p>
-    <a class="cta reveal" href="#">Download on the App Store</a>
+    <a class="store-badge reveal" href="#" aria-label="Download on the App Store">
+      <img src="assets/app-store-badge.svg" alt="Download on the App Store">
+    </a>
   </section>
 
   <footer>
     <span>© 2026 Morphio</span>
     <span>
-      <a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a> &nbsp;·&nbsp;
-      <a href="https://github.com/ateliertriay/bricolage">Type: Bricolage Grotesque (OFL)</a>
+      <a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a>
     </span>
   </footer>
 </div>
