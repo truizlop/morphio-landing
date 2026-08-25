@@ -18,13 +18,14 @@
     <div class="kicker">Privacy, by design</div>
     <h1>Your photos stay close.</h1>
     <p class="lede">Morphio is built to turn personal photos into playful face morphs without sending those photos to a server.</p>
-    <p class="updated">Effective date: July 20, 2026</p>
+    <p class="updated">Effective date: August 25, 2026</p>
   </header>
 
   <div class="content">
     <nav class="contents" aria-label="On this page">
       <strong>On this page</strong>
       <a href="#data">What we handle</a>
+      <a href="#face-data">Face data and its use</a>
       <a href="#local">What stays local</a>
       <a href="#services">Services</a>
       <a href="#choices">Your choices</a>
@@ -42,10 +43,18 @@
         </ul>
       </section>
 
+      <section id="face-data">
+        <h2>Face data collected and how it is used</h2>
+        <p>Morphio handles face data only after you choose a photo from your device or capture one with the camera. “Face data” means the selected or captured photo containing a face; detected face count and face bounding boxes; up to 478 two-dimensional landmark coordinates describing the face contour, eyes, eyebrows, nose, lips, and other facial regions; any landmark positions you manually adjust; and aligned images, previews, morph frames, videos, or GIFs derived from those photos.</p>
+        <p>Morphio uses face data only to check that a photo contains a usable face, align facial features between the photos you select, let you correct landmark placement, and render, preview, save, or share the face morph you request. Morphio does not use face data to identify or authenticate a person, create an identity profile, infer sensitive personal traits, train machine-learning models, advertise, track users, or perform analytics.</p>
+      </section>
+
       <section id="local">
-        <h2>Processing stays on your device</h2>
-        <p>Morphio’s face analysis, morph rendering, project storage, and exports are designed to run locally on your Apple device. Morphio does not upload your photo content, project files, face landmarks, or generated morphs to its own servers, and the app does not use photo analytics or advertising tracking.</p>
-        <p>Projects remain in Morphio’s local app storage until you delete them or remove the app. iOS may include app data in device backups according to your Apple settings. Exported files saved to Photos or shared with another person are then governed by Apple’s services and your own choices.</p>
+        <h2>Face data storage, sharing, retention, and deletion</h2>
+        <p>Face detection, landmark analysis, alignment, morph rendering, and export generation run on your device using a face-landmark model bundled inside the app. Morphio does not upload face data, photo content, project files, or generated morphs to Morphio servers. Morphio has no server that receives or stores face data.</p>
+        <p>Selected photos, optional manually adjusted landmark coordinates, project settings, and project cover previews are stored in Morphio’s private app storage on your device. Automatically detected landmark coordinates are held in memory while Morphio analyzes or renders a face and are not saved as a separate face-data record unless you manually edit landmark placement for that project. Generated video and GIF files are created in the app’s local temporary storage. iOS may include app data in a device backup according to your Apple and device settings.</p>
+        <p>Morphio does not share face data with the developer, RevenueCat, advertising or analytics companies, data brokers, or any other third party. Apple and RevenueCat handle purchase and entitlement information but do not receive photos or face landmarks from Morphio. Face data leaves the app only when you explicitly save an export to Photos, share an export through Apple’s system share sheet, or use an Apple-managed device backup; the destination and its privacy practices then apply.</p>
+        <p>Photos, manually adjusted landmarks, project settings, and cover previews remain in local app storage until you remove the individual face, delete the project, or uninstall Morphio. Removing a face deletes its stored photo and landmark adjustments from the project. Deleting a project deletes its local project directory and the face data it contains. Temporary exports remain in iOS-managed temporary storage until the system removes them. Copies you save to Photos, share with another destination, or retain in a device backup remain until you delete them from that destination or backup.</p>
       </section>
 
       <section id="services">
