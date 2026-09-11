@@ -18,7 +18,7 @@
     <div class="kicker">Privacy, by design</div>
     <h1>Your photos stay close.</h1>
     <p class="lede">Morphio is built to turn personal photos into playful face morphs without sending those photos to a server.</p>
-    <p class="updated">Effective date: August 25, 2026</p>
+    <p class="updated">Effective date: September 11, 2026</p>
   </header>
 
   <div class="content">
@@ -28,6 +28,7 @@
       <a href="#face-data">Face data and its use</a>
       <a href="#local">What stays local</a>
       <a href="#services">Services</a>
+      <a href="#analytics">Analytics and diagnostics</a>
       <a href="#choices">Your choices</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -39,6 +40,7 @@
         <ul>
           <li><strong>Photos and videos:</strong> the images you select, the face landmarks used to align them, project information, previews, and exported videos or GIFs.</li>
           <li><strong>Purchase information:</strong> subscription or lifetime-purchase status needed to provide Morphio Pro access.</li>
+          <li><strong>Analytics and diagnostics:</strong> app usage events, installation identifiers, general location, and technical information used to measure usage and investigate crashes.</li>
           <li><strong>Permissions:</strong> access to Photos or Camera only when you choose a feature that needs it.</li>
         </ul>
       </section>
@@ -64,6 +66,14 @@
         <p>The landing page is hosted by GitHub Pages and loads the page’s typography from Google Fonts. Those providers may receive ordinary technical request information when you visit the website; their own privacy policies apply to those requests.</p>
       </section>
 
+      <section id="analytics">
+  <h2>Usage analytics and crash diagnostics</h2>
+  <p>Morphio uses Google Analytics for Firebase and Firebase Crashlytics to understand feature usage and investigate stability problems. Analytics records screen views, sessions, successful morphs and exports, and standard app lifecycle and purchase events. It uses an app-installation identifier and may process general location derived from a masked IP address, device and operating-system information, language, and app version.</p>
+  <p>Crashlytics processes crash stack traces, app and device state, session information, and limited nonfatal error codes. Analytics events may appear as breadcrumbs in a crash report to explain what happened before an error.</p>
+  <p>Morphio does not send photos, facial landmarks, project names, file paths, or generated morphs to these services. The app does not attach an account identity or custom user ID to Firebase events. Advertising identifier support and vendor-identifier collection are disabled, and advertising consent is denied.</p>
+  <p>Google describes its handling of this information at <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>. For questions about information handled by Morphio, contact <a href="mailto:trlmobilesoftware@gmail.com">trlmobilesoftware@gmail.com</a>.</p>
+</section>
+
       <section id="choices">
         <h2>Your choices</h2>
         <ul>
@@ -78,7 +88,7 @@
       <section id="contact">
         <h2>Policy updates and contact</h2>
         <p>We may update this policy when Morphio’s features or services change. The effective date above will identify the latest version. If you have a privacy question or want to ask about information handled by Morphio, contact <a class="contact" href="mailto:trlmobilesoftware@gmail.com">trlmobilesoftware@gmail.com</a>.</p>
-        <div class="notice"><strong>Plain-language summary:</strong> Morphio works with your photos on your device. Apple and RevenueCat handle App Store purchase and entitlement operations. We do not sell your photos or use them for advertising.</div>
+        <div class="notice"><strong>Plain-language summary:</strong> Morphio works with your photos on your device. Apple and RevenueCat handle App Store purchase and entitlement operations. Firebase handles usage analytics and crash diagnostics without receiving your photos or face landmarks. We do not sell your photos or use them for advertising.</div>
       </section>
     </article>
   </div>
