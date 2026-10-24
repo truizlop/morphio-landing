@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morphio — Transforma rostos num momento.</title>
+<meta name="description" content="O Morphio transforma entre 2 e 8 retratos numa transformação de rostos fluida e pronta a partilhar. Escolhe a sequência, ajusta o movimento e exporta no dispositivo.">
+<meta property="og:title" content="Morphio — Transforma rostos num momento.">
+<meta property="og:description" content="Escolhe entre 2 e 8 rostos. Ajusta o movimento. Partilha a transformação. Tudo no dispositivo.">
+<meta property="og:image" content="https://truizlop.github.io/morphio-landing/assets/screenshots/app/pt-PT/iphone/player.png">
+<link rel="icon" type="image/png" href="../assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas: #0a0a10;
+  --surface: #14141c;
+  --surface-high: #1c1c26;
+  --stroke: rgba(255,255,255,.09);
+  --text: #f4f4f8;
+  --text-2: #9c9cab;
+  --text-3: #5c5c6c;
+  --accent: #8b7cf6;
+  --glint: #67e8f9;
+  --display: "Bricolage Grotesque", sans-serif;
+  --body: "Instrument Sans", sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+.atmosphere {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(55% 40% at 78% 12%, rgba(139,124,246,.12), transparent 68%),
+    radial-gradient(45% 38% at 12% 78%, rgba(103,232,249,.06), transparent 70%),
+    radial-gradient(70% 60% at 50% 45%, rgba(255,255,255,.025), transparent 75%);
+  animation: drift 26s ease-in-out infinite alternate;
+}
+@keyframes drift { from { transform: translate3d(-1.5%, -1%, 0) scale(1.02); } to { transform: translate3d(1.5%, 1.5%, 0) scale(1.05); } }
+.grain {
+  position: fixed; inset: -50%; z-index: -1; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  animation: grain 9s steps(6) infinite;
+}
+@keyframes grain { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-4%,3%); } 40% { transform: translate(3%,-2%); } 60% { transform: translate(-2%,-4%); } 80% { transform: translate(4%,2%); } }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 26px 0; }
+.wordmark { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -.03em; text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--text-2); }
+.nav-links a { text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-links .get { color: var(--canvas); background: var(--text); padding: 10px 20px; border-radius: 999px; font-weight: 600; }
+.nav-links .get:hover { color: var(--canvas); background: #fff; }
+.hero {
+  position: relative; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center;
+  gap: 48px; padding: 64px 0 120px; min-height: 78vh;
+}
+.hero-copy { position: relative; z-index: 1; }
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--text-2); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 24px; }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent); box-shadow: 0 0 16px var(--accent); }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(58px, 8.2vw, 108px); line-height: .91; letter-spacing: -.055em; margin-bottom: 30px; }
+.hero h1 .accent, h2 .accent { background: linear-gradient(105deg, #f4f4f8 26%, #9d8dff 58%, #67e8f9 91%); background-size: 180% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 8s ease-in-out infinite; }
+@keyframes sheen { 0%,100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+.lede { color: var(--text-2); font-size: 19px; max-width: 43ch; margin-bottom: 38px; }
+.cta-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.store-badge { display: inline-block; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+.store-badge img { height: 56px; display: block; }
+.store-badge:hover { transform: scale(1.04); }
+.hero-note { color: var(--text-3); font-size: 13px; }
+.hero-art { position: relative; display: flex; justify-content: center; }
+.hero-art::before { content: ""; position: absolute; width: 86%; aspect-ratio: 1; border-radius: 50%; background: rgba(139,124,246,.12); filter: blur(70px); }
+.hero-art img { position: relative; width: min(90%, 500px); filter: drop-shadow(0 30px 80px rgba(103,232,249,.12)); animation: float 9s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-16px) rotate(1deg); } }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+.reveal.in { opacity: 1; transform: none; }
+section { padding: 110px 0; }
+.section-head { max-width: 650px; }
+.kicker { font-weight: 600; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+h2 { font-family: var(--display); font-weight: 750; font-size: clamp(38px, 5vw, 62px); letter-spacing: -.04em; line-height: .98; margin-bottom: 18px; }
+.feature-heading { max-width: 900px; font-size: clamp(34px, 4.8vw, 62px); letter-spacing: -.055em; }
+.feature-heading span { display: block; text-wrap: balance; }
+#features .section-head { max-width: 900px; }
+.sub { color: var(--text-2); max-width: 58ch; }
+.stat-line { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.stat { display: inline-flex; align-items: baseline; gap: 7px; padding: 10px 14px; border: 1px solid var(--stroke); border-radius: 999px; background: rgba(20,20,28,.72); color: var(--text-2); font-size: 13px; }
+.stat strong { color: var(--text); font-family: var(--display); font-size: 17px; }
+.screens { padding-top: 32px; }
+.screen-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; align-items: end; }
+.screen-card { position: relative; padding: 8px; border: 1px solid var(--stroke); border-radius: 36px; background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.025)); box-shadow: 0 28px 80px rgba(0,0,0,.42); transition: transform .45s cubic-bezier(.22,1,.36,1), border-color .3s; }
+.screen-card:nth-child(2) { transform: translateY(30px); }
+.screen-card:hover { transform: translateY(-10px) rotate(-.5deg); border-color: rgba(139,124,246,.48); }
+.screen-card:nth-child(2):hover { transform: translateY(20px) rotate(.5deg); }
+.screen-card img { display: block; width: 100%; border-radius: 28px; }
+.screen-card figcaption { padding: 18px 10px 12px; }
+.screen-card h3 { font-family: var(--display); font-size: 19px; line-height: 1.1; margin-bottom: 5px; }
+.screen-card p { color: var(--text-2); font-size: 14px; line-height: 1.45; }
+.ipad-feature { display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: 70px; margin-top: 120px; padding: 26px; border: 1px solid var(--stroke); border-radius: 34px; background: radial-gradient(70% 100% at 100% 0%, rgba(139,124,246,.12), transparent 70%), rgba(20,20,28,.58); overflow: hidden; }
+.ipad-copy { padding: 22px; }
+.ipad-copy h3 { font-family: var(--display); font-size: clamp(28px, 3.5vw, 44px); line-height: .98; letter-spacing: -.03em; margin-bottom: 14px; }
+.ipad-copy p { color: var(--text-2); max-width: 34ch; }
+.ipad-shot { position: relative; transform: rotate(2.3deg) translateY(30px); filter: drop-shadow(0 30px 50px rgba(0,0,0,.55)); }
+.ipad-shot img { display: block; width: 100%; border-radius: 22px; }
+.demos { border-top: 1px solid var(--stroke); margin-top: 120px; padding-top: 112px; }
+.demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 56px; align-items: start; }
+.demo:nth-child(2) { transform: translateY(30px); }
+.phone { border-radius: 34px; padding: 9px; background: #17171f; border: 1px solid var(--stroke); box-shadow: 0 24px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06); transition: transform .45s cubic-bezier(.22,1,.36,1); }
+.demo:hover .phone { transform: translateY(-8px) rotate(-.5deg); }
+.phone video { display: block; width: 100%; border-radius: 26px; background: #000; }
+.demo h3 { font-family: var(--display); font-weight: 700; font-size: 21px; line-height: 1.05; margin: 22px 4px 7px; }
+.demo p { color: var(--text-2); font-size: 15px; margin: 0 4px; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 58px; }
+.feature { min-height: 190px; background: rgba(20,20,28,.75); border: 1px solid var(--stroke); border-radius: 22px; padding: 26px 24px; transition: border-color .3s, transform .3s; }
+.feature:hover { border-color: rgba(139,124,246,.45); transform: translateY(-3px); }
+.feature .ico { color: var(--accent); font-family: var(--display); font-size: 18px; margin-bottom: 20px; display: block; }
+.feature h3 { font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1.1; margin-bottom: 8px; }
+.feature p { color: var(--text-2); font-size: 14px; line-height: 1.55; }
+.privacy { position: relative; text-align: center; padding: 128px 0; }
+.privacy::before { content: ""; position: absolute; inset: 14% 15%; background: radial-gradient(ellipse, rgba(103,232,249,.07), transparent 64%); filter: blur(14px); z-index: -1; }
+.privacy h2 { max-width: 720px; margin-left: auto; margin-right: auto; }
+.privacy .sub { margin: 0 auto; }
+.final { text-align: center; padding: 80px 0 140px; }
+.final img.mark { width: 124px; border-radius: 29px; margin-bottom: 30px; box-shadow: 0 20px 70px rgba(0,0,0,.6); }
+.final h2 { font-size: clamp(46px, 6vw, 78px); }
+.final .sub { margin: 14px auto 36px; }
+footer { border-top: 1px solid var(--stroke); padding: 34px 0 60px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--text-3); font-size: 13px; }
+footer a { color: var(--text-3); text-decoration: none; }
+footer a:hover { color: var(--text-2); }
+@media (max-width: 900px) {
+  .wrap { padding: 0 20px; }
+  .nav-links a:not(.get) { display: none; }
+  .hero { grid-template-columns: 1fr; padding-top: 34px; min-height: 0; text-align: center; }
+  .hero .lede { margin-left: auto; margin-right: auto; }
+  .cta-row { justify-content: center; }
+  .hero-art { order: -1; }
+  .hero-art img { width: min(68%, 340px); }
+  section { padding: 82px 0; }
+  .screen-row, .demo-grid { grid-template-columns: 1fr; max-width: 430px; margin-left: auto; margin-right: auto; }
+  .screen-card:nth-child(2), .demo:nth-child(2) { transform: none; }
+  .screen-card:nth-child(2):hover { transform: translateY(-10px) rotate(.5deg); }
+  .ipad-feature { grid-template-columns: 1fr; gap: 20px; margin-top: 82px; padding: 18px; }
+  .ipad-copy { padding: 10px 8px 0; }
+  .ipad-shot { transform: rotate(1.5deg) translateY(10px); }
+  .demos { margin-top: 82px; padding-top: 82px; }
+  .features { grid-template-columns: 1fr; }
+  .privacy { padding: 90px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+<link rel="canonical" href="https://truizlop.github.io/morphio-landing/pt-PT/">
+<link rel="alternate" hreflang="en" href="https://truizlop.github.io/morphio-landing/">
+<link rel="alternate" hreflang="pt-PT" href="https://truizlop.github.io/morphio-landing/pt-PT/">
+<link rel="alternate" hreflang="pt-BR" href="https://truizlop.github.io/morphio-landing/pt-BR/">
+<link rel="alternate" hreflang="x-default" href="https://truizlop.github.io/morphio-landing/">
+<link rel="stylesheet" href="../languages.css">
+<script defer src="../languages.js" data-locale="pt-PT" data-route=""></script>
+</head>
+<body>
+<div class="atmosphere" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="wrap">
+  <nav>
+    <a class="wordmark" href="#top">morphio</a>
+    <div class="nav-links">
+      <a href="#screens">Ver a app</a>
+      <a href="#features">Funcionalidades</a>
+      <a class="get" href="https://apps.apple.com/app/id6762181669">Obter a app</a>
+    </div>
+  </nav>
+<nav class="language-switcher" aria-label="Idioma"><a href="../?lang=en" lang="en" hreflang="en" data-language="en">English</a><a href="../pt-PT/" lang="pt-PT" hreflang="pt-PT" data-language="pt-PT" aria-current="page">Português (Portugal)</a><a href="../pt-BR/" lang="pt-BR" hreflang="pt-BR" data-language="pt-BR">Português (Brasil)</a></nav>
+
+  <header class="hero" id="top">
+    <div class="hero-copy">
+      <div class="eyebrow reveal">Uma nova forma de ver um rosto</div>
+      <h1 class="reveal" style="transition-delay:.06s">Transforma rostos<br>num <span class="accent">momento.</span></h1>
+      <p class="lede reveal" style="transition-delay:.14s">Escolhe entre 2 e 8 retratos. Define o ritmo. Vê um rosto transformar-se no seguinte e partilha a transformação em vídeo ou GIF.</p>
+      <div class="cta-row reveal" style="transition-delay:.22s">
+        <a class="store-badge" href="https://apps.apple.com/app/id6762181669" aria-label="Descarregar o Morphio na App Store"><span class="store-text">Descarregar na App Store</span></a>
+        <span class="hero-note">Para iPhone e iPad</span>
+      </div>
+    </div>
+    <div class="hero-art reveal" style="transition-delay:.18s">
+      <img src="../assets/hero-face.png" alt="Símbolo do Morphio: um rosto em cromado líquido">
+    </div>
+  </header>
+
+  <section class="screens" id="screens">
+    <div class="section-head">
+      <div class="kicker reveal">Todo o processo</div>
+      <h2 class="reveal">De algumas fotografias a <span class="accent">algo com vida.</span></h2>
+      <p class="sub reveal">No Morphio, controlas cada passo: cria uma sequência, ajusta o movimento e pré-visualiza o resultado antes de o partilhares.</p>
+      <div class="stat-line reveal" style="transition-delay:.1s">
+        <span class="stat"><strong>2–8</strong> rostos</span>
+        <span class="stat"><strong>3</strong> estilos de movimento</span>
+        <span class="stat"><strong>HD + GIF</strong> exportação</span>
+      </div>
+    </div>
+
+    <div class="screen-row">
+      <figure class="screen-card reveal">
+        <img src="../assets/screenshots/app/pt-PT/iphone/home.png" alt="Galeria do Morphio em português de Portugal com projetos de transformação guardados">
+        <figcaption><h3>Começa com uma história</h3><p>Guarda uma sequência de rostos e volta a abri-la sempre que quiseres dar uma nova forma ao momento.</p></figcaption>
+      </figure>
+      <figure class="screen-card reveal" style="transition-delay:.12s">
+        <img src="../assets/screenshots/app/pt-PT/iphone/editor.png" alt="Editor do Morphio em português de Portugal com retratos, opções de ritmo e estilos de movimento">
+        <figcaption><h3>Cria a tua sequência</h3><p>Reordena os rostos, escolhe o ritmo e seleciona Fluido, Suave ou Rápido.</p></figcaption>
+      </figure>
+      <figure class="screen-card reveal" style="transition-delay:.24s">
+        <img src="../assets/screenshots/app/pt-PT/iphone/player.png" alt="Reprodutor do Morphio em português de Portugal com uma transformação, linha temporal, controlos de reprodução e botão de partilha">
+        <figcaption><h3>Aperfeiçoa o momento</h3><p>Percorre cada transição, muda a velocidade, repete a sequência ou reproduz para a frente e para trás.</p></figcaption>
+      </figure>
+    </div>
+
+    <div class="ipad-feature reveal">
+      <div class="ipad-copy">
+        <div class="kicker">Mais espaço para criar</div>
+        <h3>Vê toda a transformação de uma só vez.</h3>
+        <p>No iPad, tens mais espaço para explorar: percorre a linha temporal, observa o rosto a mudar e cria a tua própria transformação.</p>
+      </div>
+      <div class="ipad-shot"><img src="../assets/screenshots/app/pt-PT/ipad/player.png" alt="Morphio no iPad em português de Portugal com uma transformação de rostos, linha temporal e controlos de reprodução"></div>
+    </div>
+  </section>
+
+  <section class="demos" id="motion">
+    <div class="section-head">
+      <div class="kicker reveal">Explora a app</div>
+      <h2 class="reveal">Transformações reais.<br><span class="accent">Diretamente da app.</span></h2>
+      <p class="sub reveal">Estas capturas mostram a interface em português: escolhe os rostos, ajusta a sequência e pré-visualiza uma transformação criada no dispositivo.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo reveal">
+        <div class="phone"><img src="../assets/screenshots/app/pt-PT/iphone/editor.png" alt="Editor do Morphio em português de Portugal com retratos, opções de ritmo e estilos de movimento" loading="lazy"></div>
+        <h3>Escolhe os rostos</h3>
+        <p>Começa com retratos da fototeca, da câmara ou dos ficheiros. O Morphio verifica-os e alinha-os enquanto crias a sequência.</p>
+      </div>
+      <div class="demo reveal" style="transition-delay:.15s">
+        <div class="phone"><img src="../assets/screenshots/app/pt-PT/iphone/player.png" alt="Reprodutor do Morphio em português de Portugal com uma transformação, linha temporal, controlos de reprodução e botão de partilha" loading="lazy"></div>
+        <h3>Dá forma ao movimento</h3>
+        <p>Percorre a linha temporal e ajusta o caráter da transformação com três estilos de movimento.</p>
+      </div>
+      <div class="demo reveal" style="transition-delay:.3s">
+        <div class="phone"><img src="../assets/screenshots/app/pt-PT/iphone/home.png" alt="Galeria do Morphio em português de Portugal com projetos de transformação guardados" loading="lazy"></div>
+        <h3>Guarda os teus favoritos</h3>
+        <p>As tuas transformações ficam guardadas como projetos numa galeria simples, prontas a abrir, ajustar e partilhar de novo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="section-head">
+      <div class="kicker reveal">Tudo para a transformação</div>
+      <h2 class="reveal feature-heading"><span>Controlo para criar.</span><span class="accent">Magia para desfrutar.</span></h2>
+    </div>
+    <div class="features">
+      <div class="feature reveal"><span class="ico">01 / sequência</span><h3>Liga entre 2 e 8 rostos</h3><p>Transforma um conjunto de retratos numa única transformação contínua, do primeiro rosto ao último.</p></div>
+      <div class="feature reveal" style="transition-delay:.06s"><span class="ico">02 / movimento</span><h3>Fluido, Suave ou Rápido</h3><p>Escolhe o movimento que melhor conta a história, de um efeito cinematográfico a uma mudança rápida e divertida.</p></div>
+      <div class="feature reveal" style="transition-delay:.12s"><span class="ico">03 / duração</span><h3>Define o ritmo</h3><p>Escolhe 1,5, 2,5, 4 ou 6 segundos por rosto e faz cada transição acontecer no momento certo.</p></div>
+      <div class="feature reveal" style="transition-delay:.18s"><span class="ico">04 / reprodução</span><h3>Percorre, repete, inverte</h3><p>Pré-visualiza toda a linha temporal, abranda a reprodução, inverte o sentido e encontra o fotograma que queres partilhar.</p></div>
+      <div class="feature reveal" style="transition-delay:.24s"><span class="ico">05 / exportação</span><h3>Vídeo HD e GIF</h3><p>Exporta a transformação em vídeo ou GIF, pronta para uma mensagem, uma publicação ou a tua fototeca.</p></div>
+      <div class="feature reveal" style="transition-delay:.3s"><span class="ico">06 / privacidade</span><h3>Privacidade desde o início</h3><p>A análise facial, a renderização e a exportação acontecem no dispositivo. As tuas fotografias ficam contigo.</p></div>
+    </div>
+  </section>
+
+  <section class="privacy">
+    <h2 class="reveal">Os teus rostos continuam a ser <span class="accent">teus.</span></h2>
+    <p class="sub reveal">O Morphio processa as fotografias no dispositivo, para que a criação continue a ser pessoal, do primeiro retrato à exportação final.</p>
+  </section>
+
+  <section class="final" id="get">
+    <img class="mark reveal" src="../assets/mark.png" alt="Ícone da app Morphio">
+    <h2 class="reveal">Queres ver<br>a mudança?</h2>
+    <p class="sub reveal">Junta alguns rostos e transforma-os num momento.</p>
+    <a class="store-badge reveal" href="https://apps.apple.com/app/id6762181669" aria-label="Descarregar o Morphio na App Store"><span class="store-text">Descarregar na App Store</span></a>
+  </section>
+
+  <footer>
+    <span>© 2026 Morphio</span>
+    <a href="support/">Suporte</a>
+    <span><a href="privacy/">Privacidade</a>  ·  <a href="terms/">Termos</a></span>
+  </footer>
+</div>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+  }
+}, { threshold: 0.15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

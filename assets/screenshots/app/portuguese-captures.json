@@ -1,0 +1,94 @@
+{
+  "captureDate": "2026-10-24",
+  "source": "Morphio native simulator captures, copied byte-for-byte",
+  "captures": [
+    {
+      "locale": "pt-PT",
+      "deviceFamily": "iphone",
+      "screen": "home",
+      "source": "metadata/screenshots/portuguese-source/pt-PT/iphone/home.png",
+      "websiteFile": "assets/screenshots/app/pt-PT/iphone/home.png",
+      "sha256": "a08139c99f79dee7643d8ad89034b027cc80747592ef2a4a99fbfd2ae5e2f161",
+      "width": 1170,
+      "height": 2532,
+      "modified": false
+    },
+    {
+      "locale": "pt-PT",
+      "deviceFamily": "iphone",
+      "screen": "editor",
+      "source": "metadata/screenshots/portuguese-source/pt-PT/iphone/editor.png",
+      "websiteFile": "assets/screenshots/app/pt-PT/iphone/editor.png",
+      "sha256": "3dc916cc36ee6bbaabd891c7991d8a35646fc37c18c939b596cd6ebe873a04f5",
+      "width": 1170,
+      "height": 2532,
+      "modified": false
+    },
+    {
+      "locale": "pt-PT",
+      "deviceFamily": "iphone",
+      "screen": "player",
+      "source": "metadata/screenshots/portuguese-source/pt-PT/iphone/player.png",
+      "websiteFile": "assets/screenshots/app/pt-PT/iphone/player.png",
+      "sha256": "4769b2291a65b5f34b4d20231ba9578d1215e696f26683205acb8309e0c7b8fa",
+      "width": 1170,
+      "height": 2532,
+      "modified": false
+    },
+    {
+      "locale": "pt-PT",
+      "deviceFamily": "ipad",
+      "screen": "player",
+      "source": "metadata/screenshots/portuguese-source/pt-PT/ipad/player.png",
+      "websiteFile": "assets/screenshots/app/pt-PT/ipad/player.png",
+      "sha256": "ada87fd6f4b5dd6897c7c7ce3559b7350a9b945a3859d4dc311a14cbf927079a",
+      "width": 2064,
+      "height": 2752,
+      "modified": false
+    },
+    {
+      "locale": "pt-BR",
+      "deviceFamily": "iphone",
+      "screen": "home",
+      "source": "metadata/screenshots/portuguese-source/pt-BR/iphone/home.png",
+      "websiteFile": "assets/screenshots/app/pt-BR/iphone/home.png",
+      "sha256": "43ffb500c6594d83520806c3262f446a8e08d785a6df1a7d18f6cbec99fe3110",
+      "width": 1170,
+      "height": 2532,
+      "modified": false
+    },
+    {
+      "locale": "pt-BR",
+      "deviceFamily": "iphone",
+      "screen": "editor",
+      "source": "metadata/screenshots/portuguese-source/pt-BR/iphone/editor.png",
+      "websiteFile": "assets/screenshots/app/pt-BR/iphone/editor.png",
+      "sha256": "b902b1c4b33441e72f9ba008726a06b163999adf5c5fbfae5550591179968d11",
+      "width": 1170,
+      "height": 2532,
+      "modified": false
+    },
+    {
+      "locale": "pt-BR",
+      "deviceFamily": "iphone",
+      "screen": "player",
+      "source": "metadata/screenshots/portuguese-source/pt-BR/iphone/player.png",
+      "websiteFile": "assets/screenshots/app/pt-BR/iphone/player.png",
+      "sha256": "b5c3056281b01fd561b428391358fda03f1366a73a6126f3827ebd359595209e",
+      "width": 1170,
+      "height": 2532,
+      "modified": false
+    },
+    {
+      "locale": "pt-BR",
+      "deviceFamily": "ipad",
+      "screen": "player",
+      "source": "metadata/screenshots/portuguese-source/pt-BR/ipad/player.png",
+      "websiteFile": "assets/screenshots/app/pt-BR/ipad/player.png",
+      "sha256": "5a718550dd788386debe3a5a3d094986be30705c4b971138577a89c0c37e5ff7",
+      "width": 2064,
+      "height": 2752,
+      "modified": false
+    }
+  ]
+}
